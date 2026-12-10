@@ -90,12 +90,13 @@ ssh root@192.168.1.1 pkg add /tmp/os-calmwall-0.5.0.pkg
 ### 3. Open CalmWall
 Reload OPNsense and open CalmWall › Open CalmWall.
 On a fresh OPNsense the setup wizard starts. On a router you already set
-up, CalmWall opens in View only: it shows the current state and changes
-nothing.
+up, CalmWall shows **This router is already set up**. Press **Just look**:
+it opens in View only, shows the current state and changes nothing.
 
-From then on, updates come by themselves. The router installs an update
-only if its signature matches the CalmWall key (the update address and the
-key come with the package). You can turn SSH off again after the install.
+From then on, the router checks for CalmWall updates every day and shows
+them on the **Updates** page. It installs an update only if its signature
+matches the CalmWall key (the update address and the key come with the
+package). You can turn SSH off again after the install.
 
 ## Licence
 
