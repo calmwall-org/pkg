@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CalmWall — updates</title>
+<style>
+  :root { color-scheme: light dark; --bg: #F4F1EA; --text: #2C3E50; --muted: #566373; --border: #D6CDBC; --accent: #A84B2A; --on-accent: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1A1F25; --text: #ECE6DA; --muted: #A9B1BA; --border: #3A434E; --accent: #E0896A; --on-accent: #1A1F25; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  h1, h2, h3, .brand { font-family: Georgia, "Times New Roman", serif; }
+  header { background: var(--bg); border-bottom: 1px solid var(--border); }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; padding-bottom: 1rem; }
+  .brand { font-weight: 700; font-size: 1.3rem; }
+  main .wrap { padding-top: 2rem; padding-bottom: 3rem; }
+  h1 { font-size: 1.8rem; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+  ul { padding-left: 1.3rem; }
+  li { margin: 0 0 0.6rem; }
+  h3 { font-size: 1.05rem; margin: 1rem 0 0.25rem; }
+  .lead { color: var(--muted); margin: 0 0 1.5rem; }
+  .card { border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.4rem; margin: 0 0 1rem; }
+  .fp { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.05rem; letter-spacing: 0.05em;
+        border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; white-space: pre; overflow-x: auto; margin: 0.5rem 0; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92rem; }
+  pre { border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; margin: 0.5rem 0;
+        white-space: pre-wrap; overflow-wrap: anywhere; }
+  .button { display: inline-block; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 600;
+            border-radius: 8px; padding: 0.55rem 1.1rem; }
+  .button:hover { text-decoration: underline; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  footer { color: var(--muted); font-size: 0.85rem; }
+  @media (max-width: 34rem) {
+    .card { padding: 1rem; }
+    .fp { font-size: 3.1vw; letter-spacing: 0; padding: 0.75rem 0.6rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="brand">CalmWall</span>
+    <a class="button" href="https://calmwall.org">Download CalmWall</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <h1>CalmWall — updates</h1>
+    <p class="lead">Routers with CalmWall get their updates from here. You don't need to open this page: CalmWall checks
+      for updates by itself. To download CalmWall, go to <a href="https://calmwall.org">calmwall.org</a>.</p>
+
+    <section class="card">
+      <h2>Is it really CalmWall?</h2>
+      <p>Every update here is signed. A router installs it only if the signature matches this key:</p>
+      <div class="fp">97ed dcc1 d6d0 dca3 63db 164a a26f a887
+bd98 fac1 6c16 f192 631e c519 d43c 4efb</div>
+      <p class="muted">You'll find the same key on <a href="https://calmwall.org/verify">calmwall.org/verify</a> and on the
+        Updates page in CalmWall. If it is different, don't install anything and write to
+        <a href="mailto:security@calmwall.org">security@calmwall.org</a>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Check the image</h2>
+      <p>Put the image, <code>SHA256SUMS</code> and <code>SHA256SUMS.minisig</code> in one folder. Check the signature
+        first, then the image. minisign:
+        <a href="https://github.com/jedisct1/minisign/releases">github.com/jedisct1/minisign</a>.</p>
+      <p><strong>Windows (PowerShell)</strong></p>
+      <pre>.\minisign.exe -Vm SHA256SUMS -P RWRQEWrcciSXv0MgX05uD7odytCEc1XPNR9egAGUCYZrkivU5BEtxqe/
+Get-FileHash calmwall-*.img.bz2 -Algorithm SHA256</pre>
+      <p class="muted">The hash must match the image's line in <code>SHA256SUMS</code>.</p>
+      <p><strong>macOS</strong></p>
+      <pre>minisign -Vm SHA256SUMS -P RWRQEWrcciSXv0MgX05uD7odytCEc1XPNR9egAGUCYZrkivU5BEtxqe/
+shasum -a 256 -c --ignore-missing SHA256SUMS</pre>
+      <p><strong>Linux</strong></p>
+      <pre>minisign -Vm SHA256SUMS -P RWRQEWrcciSXv0MgX05uD7odytCEc1XPNR9egAGUCYZrkivU5BEtxqe/
+sha256sum -c --ignore-missing SHA256SUMS</pre>
+      <p>If a check fails, don't use the image.</p>
+    </section>
+
+    <section class="card">
+      <h2>Install on an existing OPNsense</h2>
+      <p>CalmWall installs on a router that already runs OPNsense 26.7 or newer (amd64). Nothing is erased. For a clean
+        router, use the image instead.</p>
+      <h3>1. Download and check</h3>
+      <p>Download <code>os-calmwall-&lt;version&gt;.pkg</code>, <code>SHA256SUMS</code> and <code>SHA256SUMS.minisig</code>
+        from <a href="https://calmwall.org">calmwall.org</a> into one folder. Check the signature first, then the package.
+        minisign: <a href="https://github.com/jedisct1/minisign/releases">github.com/jedisct1/minisign</a>.</p>
+      <p><strong>Windows (PowerShell)</strong></p>
+      <pre>.\minisign.exe -Vm SHA256SUMS -P RWRQEWrcciSXv0MgX05uD7odytCEc1XPNR9egAGUCYZrkivU5BEtxqe/
+Get-FileHash os-calmwall-*.pkg -Algorithm SHA256</pre>
+      <p class="muted">The hash must match the package's line in <code>SHA256SUMS</code>.</p>
+      <p><strong>macOS</strong></p>
+      <pre>minisign -Vm SHA256SUMS -P RWRQEWrcciSXv0MgX05uD7odytCEc1XPNR9egAGUCYZrkivU5BEtxqe/
+shasum -a 256 -c --ignore-missing SHA256SUMS</pre>
+      <p><strong>Linux</strong></p>
+      <pre>minisign -Vm SHA256SUMS -P RWRQEWrcciSXv0MgX05uD7odytCEc1XPNR9egAGUCYZrkivU5BEtxqe/
+sha256sum -c --ignore-missing SHA256SUMS</pre>
+      <p>If a check fails, do not install.</p>
+      <h3>2. Install</h3>
+      <ul>
+        <li>Back up the router's settings (System › Configuration › Backups).</li>
+        <li>SSH must be on, with root login allowed (System › Settings › Administration › Secure Shell).</li>
+      </ul>
+      <p>Copy the package to the router and install it as root (use your file name and your router's address):</p>
+      <pre>scp os-calmwall-0.5.0.pkg root@192.168.1.1:/tmp/
+ssh root@192.168.1.1 pkg add /tmp/os-calmwall-0.5.0.pkg</pre>
+      <h3>3. Open CalmWall</h3>
+      <p>Reload OPNsense and open CalmWall › Open CalmWall. On a fresh OPNsense the setup wizard starts. On a router you
+        already set up, CalmWall opens in View only: it shows the current state and changes nothing.</p>
+      <p>From then on, updates come by themselves. The router installs an update only if its signature matches the
+        CalmWall key (the update address and the key come with the package). You can turn SSH off again after the
+        install.</p>
+    </section>
+
+    <footer>
+      <p>CalmWall © 2026 calmwall-org. All rights reserved.<br>OPNsense® is a trademark of Deciso B.V.</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
